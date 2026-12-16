@@ -40,93 +40,38 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1p
 <main>
 <div class="status"><span id="net" class="pill">সংযোগ যাচাই হচ্ছে</span><span id="syncState" class="pill">ক্লাউড সিঙ্ক সেটআপ বাকি</span><span id="localCount" class="pill">স্থানীয় সেভ: ০</span></div>
 <nav id="tabs">
-<button data-tab="home" class="active">আজকের হিসাব</button>
-<button data-tab="cows">গরুর তালিকা</button>
-<button data-tab="entry">হিসাব যোগ</button>
-<button data-tab="reports">রিপোর্ট</button>
-<button data-tab="settings">ব্যাকআপ</button>
+<button data-tab="home" class="active">আজকের হিসাব</button><button data-tab="cows">গরুর তালিকা</button><button data-tab="entry">হিসাব যোগ</button><button data-tab="reports">রিপোর্ট</button><button data-tab="settings">ব্যাকআপ</button>
 </nav>
-
 <section id="home" class="page">
-<div class="card">
-<div class="row"><div><h2 style="margin:0">আজকের আয়-ব্যয়</h2><div class="muted">অ্যাপ খুললেই নির্বাচিত দিনের হিসাব</div></div><div style="max-width:155px"><input id="dailyDate" type="date" aria-label="হিসাবের তারিখ"></div></div>
-<div class="grid" style="margin-top:11px">
-<div class="stat"><small>আজকের আয়</small><b id="todayIncome">৳০</b></div>
-<div class="stat exp"><small>আজকের ব্যয়</small><b id="todayExpense">৳০</b></div>
-<div class="stat"><small>আজকের নিট</small><b id="todayNet">৳০</b></div>
-<div class="stat neutral"><small>আজকের দুধ</small><b id="todayMilk">০ লিটার</b></div>
-</div>
-<div class="row" style="margin-top:12px"><button class="primary" onclick="show('entry')">+ আজকের হিসাব লিখুন</button><button class="secondary" onclick="show('reports')">মাসিক রিপোর্ট</button></div>
-</div>
+<div class="card"><div class="row"><div><h2 style="margin:0">আজকের আয়-ব্যয়</h2><div class="muted">অ্যাপ খুললেই নির্বাচিত দিনের হিসাব</div></div><div style="max-width:155px"><input id="dailyDate" type="date" aria-label="হিসাবের তারিখ"></div></div>
+<div class="grid" style="margin-top:11px"><div class="stat"><small>আজকের আয়</small><b id="todayIncome">৳০</b></div><div class="stat exp"><small>আজকের ব্যয়</small><b id="todayExpense">৳০</b></div><div class="stat"><small>আজকের নিট</small><b id="todayNet">৳০</b></div><div class="stat neutral"><small>আজকের দুধ</small><b id="todayMilk">০ লিটার</b></div></div>
+<div class="row" style="margin-top:12px"><button class="primary" onclick="show('entry')">+ আজকের হিসাব লিখুন</button><button class="secondary" onclick="show('reports')">মাসিক রিপোর্ট</button></div></div>
 <div class="card"><h2>আজকের লেনদেন</h2><div id="dailyRows"></div></div>
-<div class="card"><h2>খামারের সার্বিক অবস্থা</h2><div class="grid">
-<div class="stat neutral"><small>মোট সক্রিয় গরু</small><b id="totalCows">০</b></div>
-<div class="stat"><small>এই মাসের আয়</small><b id="monthIncome">৳০</b></div>
-<div class="stat exp"><small>এই মাসের ব্যয়</small><b id="monthExpense">৳০</b></div>
-<div class="stat"><small>এই মাসের নিট</small><b id="monthNet">৳০</b></div>
-</div></div>
+<div class="card"><h2>খামারের সার্বিক অবস্থা</h2><div class="grid"><div class="stat neutral"><small>মোট সক্রিয় গরু</small><b id="totalCows">০</b></div><div class="stat"><small>এই মাসের আয়</small><b id="monthIncome">৳০</b></div><div class="stat exp"><small>এই মাসের ব্যয়</small><b id="monthExpense">৳০</b></div><div class="stat"><small>এই মাসের নিট</small><b id="monthNet">৳০</b></div></div></div>
 </section>
-
 <section id="cows" class="page hidden">
-<div class="card"><h2>নতুন গরু যোগ করো</h2>
-<form id="cowForm">
+<div class="card"><h2>নতুন গরু যোগ করো</h2><form id="cowForm">
 <label>গরুর নাম / পরিচিতি *</label><input name="name" required placeholder="যেমন: কালা গাই">
 <div class="row"><div><label>জাত</label><input name="breed" placeholder="দেশি / ফ্রিজিয়ান"></div><div><label>লিঙ্গ / ধরন</label><select name="sex"><option>গাভী</option><option>ষাঁড়</option><option>বাছুর</option></select></div></div>
 <div class="row"><div><label>জন্ম / বয়সের তথ্য</label><input name="age" placeholder="যেমন: ২ বছর"></div><div><label>ক্রয়ের তারিখ</label><input name="buyDate" type="date"></div></div>
-<label>ক্রয়মূল্য (টাকা)</label><input name="buyPrice" type="number" min="0" step="0.01" value="0">
-<label>প্রাথমিক নোট</label><textarea name="note" placeholder="রং, চিহ্ন বা অন্য তথ্য"></textarea>
-<button class="primary" style="margin-top:10px">গরু সংরক্ষণ</button>
-</form></div>
-<div class="card"><h2>গরুর তালিকা</h2><div id="cowList"></div></div>
-<div class="card hidden" id="cowDetail"></div>
+<label>ক্রয়মূল্য (টাকা)</label><input name="buyPrice" type="number" min="0" step="0.01" value="0"><label>প্রাথমিক নোট</label><textarea name="note" placeholder="রং, চিহ্ন বা অন্য তথ্য"></textarea><button class="primary" style="margin-top:10px">গরু সংরক্ষণ</button>
+</form></div><div class="card"><h2>গরুর তালিকা</h2><div id="cowList"></div></div><div class="card hidden" id="cowDetail"></div>
 </section>
-
-<section id="entry" class="page hidden">
-<div class="card"><h2>দৈনিক হিসাব যোগ করো</h2>
-<form id="entryForm">
-<label>তারিখ *</label><input name="date" id="entryDate" type="date" required>
-<label>কোন গরুর হিসাব?</label><select name="cowId" id="cowSelect"><option value="">খামারের সাধারণ হিসাব</option></select>
-<label>হিসাবের ধরন *</label><select name="type" id="entryType">
-<option value="food">খাদ্য খরচ</option><option value="medicine">মেডিসিন / চিকিৎসা</option><option value="milk">দুধ উৎপাদন</option><option value="breeding">প্রজনন / বাচ্চা</option><option value="buy">গরু ক্রয়</option><option value="sell">গরু বিক্রয়</option><option value="other_expense">অন্যান্য ব্যয়</option><option value="other_income">অন্যান্য আয়</option>
-</select>
-<div id="amountWrap"><label>টাকার পরিমাণ</label><input name="amount" type="number" min="0" step="0.01" value="0"></div>
-<div id="litreWrap" class="hidden"><label>দুধ (লিটার)</label><input name="litres" type="number" min="0" step="0.1" value="0"></div>
-<label>বিবরণ / খাবার / ওষুধের নাম / চিকিৎসা তথ্য</label><textarea name="description" placeholder="যেমন: খৈল ২ কেজি / কৃমির ওষুধ"></textarea>
-<label>পরিমাণ / ডোজ / অতিরিক্ত তথ্য</label><input name="extra" placeholder="যেমন: ২ কেজি, ১ ডোজ, AI তারিখ">
-<button class="primary" style="margin-top:12px">হিসাব সংরক্ষণ</button>
-</form></div>
-</section>
-
-<section id="reports" class="page hidden">
-<div class="card"><h2>মাসিক আয়-ব্যয় রিপোর্ট</h2>
-<label>মাস নির্বাচন</label><input id="monthPick" type="month">
-<label>গরু নির্বাচন</label><select id="reportCow"><option value="">সব গরু</option></select>
-<div class="grid" style="margin-top:10px">
-<div class="stat"><small>মাসের আয়</small><b id="rIncome">৳০</b></div><div class="stat exp"><small>মাসের ব্যয়</small><b id="rExpense">৳০</b></div>
-<div class="stat"><small>নিট ফলাফল</small><b id="rNet">৳০</b></div><div class="stat neutral"><small>দুধ উৎপাদন</small><b id="rMilk">০ লিটার</b></div>
-</div><div id="reportRows" style="margin-top:10px"></div>
-<p class="muted">প্রতি গরুর রিপোর্টে সেই গরুর নামে এন্ট্রি করা আয়-ব্যয় দেখাবে। সাধারণ খামার-খরচ আলাদা থাকবে। দুধ উৎপাদন নিজে আয় নয়; দুধ বিক্রির টাকা “অন্যান্য আয়” হিসেবে লিখবে।</p>
-</div>
-</section>
-
+<section id="entry" class="page hidden"><div class="card"><h2>দৈনিক হিসাব যোগ করো</h2><form id="entryForm">
+<label>তারিখ *</label><input name="date" id="entryDate" type="date" required><label>কোন গরুর হিসাব?</label><select name="cowId" id="cowSelect"><option value="">খামারের সাধারণ হিসাব</option></select>
+<label>হিসাবের ধরন *</label><select name="type" id="entryType"><option value="food">খাদ্য খরচ</option><option value="medicine">মেডিসিন / চিকিৎসা</option><option value="milk">দুধ উৎপাদন</option><option value="breeding">প্রজনন / বাচ্চা</option><option value="buy">গরু ক্রয়</option><option value="sell">গরু বিক্রয়</option><option value="other_expense">অন্যান্য ব্যয়</option><option value="other_income">অন্যান্য আয়</option></select>
+<div id="amountWrap"><label>টাকার পরিমাণ</label><input name="amount" type="number" min="0" step="0.01" value="0"></div><div id="litreWrap" class="hidden"><label>দুধ (লিটার)</label><input name="litres" type="number" min="0" step="0.1" value="0"></div>
+<label>বিবরণ / খাবার / ওষুধের নাম / চিকিৎসা তথ্য</label><textarea name="description" placeholder="যেমন: খৈল ২ কেজি / কৃমির ওষুধ"></textarea><label>পরিমাণ / ডোজ / অতিরিক্ত তথ্য</label><input name="extra" placeholder="যেমন: ২ কেজি, ১ ডোজ, AI তারিখ"><button class="primary" style="margin-top:12px">হিসাব সংরক্ষণ</button>
+</form></div></section>
+<section id="reports" class="page hidden"><div class="card"><h2>মাসিক আয়-ব্যয় রিপোর্ট</h2><label>মাস নির্বাচন</label><input id="monthPick" type="month"><label>গরু নির্বাচন</label><select id="reportCow"><option value="">সব গরু</option></select>
+<div class="grid" style="margin-top:10px"><div class="stat"><small>মাসের আয়</small><b id="rIncome">৳০</b></div><div class="stat exp"><small>মাসের ব্যয়</small><b id="rExpense">৳০</b></div><div class="stat"><small>নিট ফলাফল</small><b id="rNet">৳০</b></div><div class="stat neutral"><small>দুধ উৎপাদন</small><b id="rMilk">০ লিটার</b></div></div><div id="reportRows" style="margin-top:10px"></div><p class="muted">প্রতি গরুর রিপোর্টে সেই গরুর নামে এন্ট্রি করা আয়-ব্যয় দেখাবে। সাধারণ খামার-খরচ আলাদা থাকবে। দুধ উৎপাদন নিজে আয় নয়; দুধ বিক্রির টাকা “অন্যান্য আয়” হিসেবে লিখবে।</p></div></section>
 <section id="settings" class="page hidden">
-<div class="card"><h2>ক্লাউড ব্যাকআপ ও সিঙ্ক</h2>
-<p class="muted">প্রথমে ফোনে ডেটা সেভ হয়। Supabase যুক্ত করে অ্যাকাউন্টে লগইন করলে ইন্টারনেট এলে একই অ্যাকাউন্টের ডিভাইসে সিঙ্ক করা যাবে।</p>
-<label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co">
-<label>Supabase anon / publishable key</label><textarea id="sbKey" placeholder="প্রজেক্টের public anon key"></textarea>
-<label>ইমেইল</label><input id="email" type="email" placeholder="তোমার ইমেইল">
-<label>পাসওয়ার্ড</label><input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
-<div class="row"><button class="primary" onclick="saveConfig()">সেটিংস সেভ</button><button class="secondary" onclick="signup()">অ্যাকাউন্ট তৈরি</button></div>
-<div class="row" style="margin-top:8px"><button class="secondary" onclick="login()">লগইন</button><button class="secondary" onclick="syncNow()">এখনই সিঙ্ক</button><button class="danger" onclick="logout()">লগআউট</button></div>
-<p id="authMsg" class="muted">ক্লাউড ব্যাকআপ এখনো সেটআপ করা হয়নি।</p>
-</div>
-<div class="card"><h2>ফোনে ব্যাকআপ</h2><p class="muted">JSON ফাইল হিসেবে নিজের কাছে ব্যাকআপ রাখতে পারবে। নতুন ফোনে একই ফাইল ইমপোর্ট করেও তথ্য ফেরত আনা যাবে। নিয়মিত ব্যাকআপ রাখো।</p>
-<div class="row"><button class="secondary" onclick="exportData()">JSON ব্যাকআপ ডাউনলোড</button><button class="secondary" onclick="document.getElementById('importFile').click()">ব্যাকআপ ইমপোর্ট</button></div>
-<input id="importFile" type="file" accept="application/json" class="hidden">
-</div>
-<div class="card"><h2>গুরুত্বপূর্ণ</h2><p class="muted">অফলাইন ডেটা এই ফোনের ব্রাউজারে থাকে। ব্রাউজারের ডেটা মুছে ফেললে সিঙ্ক না হওয়া তথ্য হারাতে পারে। ক্লাউড সিঙ্কের জন্য ইন্টারনেট, Supabase প্রজেক্ট এবং নিচের README-র SQL সেটআপ প্রয়োজন।</p></div>
-</section>
-</main>
-<footer>মাহিম এগ্রো রংপুর · অফলাইনে কাজ করে · অনলাইন সিঙ্ক ঐচ্ছিক</footer>
+<div class="card"><h2>ক্লাউড ব্যাকআপ ও সিঙ্ক</h2><p class="muted">প্রথমে ফোনে ডেটা সেভ হয়। Supabase যুক্ত করে অ্যাকাউন্টে লগইন করলে ইন্টারনেট এলে একই অ্যাকাউন্টের ডিভাইসে সিঙ্ক করা যাবে।</p>
+<label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"><label>Supabase anon / publishable key</label><textarea id="sbKey" placeholder="প্রজেক্টের public anon key"></textarea><label>ইমেইল</label><input id="email" type="email" placeholder="তোমার ইমেইল"><label>পাসওয়ার্ড</label><input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
+<div class="row"><button class="primary" onclick="saveConfig()">সেটিংস সেভ</button><button class="secondary" onclick="signup()">অ্যাকাউন্ট তৈরি</button></div><div class="row" style="margin-top:8px"><button class="secondary" onclick="login()">লগইন</button><button class="secondary" onclick="syncNow()">এখনই সিঙ্ক</button><button class="danger" onclick="logout()">লগআউট</button></div><p id="authMsg" class="muted">ক্লাউড ব্যাকআপ এখনো সেটআপ করা হয়নি।</p></div>
+<div class="card"><h2>ফোনে ব্যাকআপ</h2><p class="muted">JSON ফাইল হিসেবে নিজের কাছে ব্যাকআপ রাখতে পারবে। নতুন ফোনে একই ফাইল ইমপোর্ট করেও তথ্য ফেরত আনা যাবে। নিয়মিত ব্যাকআপ রাখো।</p><div class="row"><button class="secondary" onclick="exportData()">JSON ব্যাকআপ ডাউনলোড</button><button class="secondary" onclick="document.getElementById('importFile').click()">ব্যাকআপ ইমপোর্ট</button></div><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+<div class="card"><h2>গুরুত্বপূর্ণ</h2><p class="muted">অফলাইন ডেটা এই ফোনের ব্রাউজারে থাকে। ব্রাউজারের ডেটা মুছে ফেললে সিঙ্ক না হওয়া তথ্য হারাতে পারে। ক্লাউড সিঙ্কের জন্য ইন্টারনেট, Supabase প্রজেক্ট এবং README-র SQL সেটআপ প্রয়োজন।</p></div>
+</section></main><footer>মাহিম এগ্রো রংপুর · অফলাইনে কাজ করে · অনলাইন সিঙ্ক ঐচ্ছিক</footer>
 <script src="app.js"></script>
+<script src="patch.js"></script>
 </body></html>
