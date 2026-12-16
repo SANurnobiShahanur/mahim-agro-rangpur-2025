@@ -1,0 +1,17 @@
+{
+  "name": "মাহিম এগ্রো রংপুর",
+  "short_name": "মাহিম এগ্রো",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f4",
+  "theme_color": "#176b3a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
