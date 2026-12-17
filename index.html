@@ -3,75 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#176b3a">
-<meta name="description" content="মাহিম এগ্রো রংপুরের অফলাইন খামার হিসাব খাতা">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#08cf79">
 <title>মাহিম এগ্রো রংপুর</title>
+<link rel="manifest" href="manifest.json">
 <style>
-:root{--green:#176b3a;--green2:#eaf5ed;--bg:#f4f7f4;--card:#fff;--ink:#17251b;--muted:#66736a;--line:#dce6de;--red:#b42318;--amber:#8a5a00}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
-header{background:var(--green);color:#fff;padding:16px 15px 13px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
-header h1{font-size:21px;margin:0}header p{font-size:12px;margin:4px 0 0;opacity:.9}
-main{max-width:780px;margin:auto;padding:12px 12px 88px}
-.status{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}.pill{background:#e7f3e9;color:var(--green);border-radius:30px;padding:5px 9px;font-size:11px}.pill.off{background:#fff0d7;color:var(--amber)}
-nav{display:flex;gap:6px;overflow:auto;padding:3px 0 11px;position:sticky;top:69px;background:var(--bg);z-index:4}
-nav button{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 12px;color:#294331;font-size:13px}
-nav button.active{background:var(--green);border-color:var(--green);color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;box-shadow:0 2px 8px #173b1b08}
-h2{font-size:17px;margin:0 0 11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{border-radius:12px;padding:12px;background:#eef6ef;min-width:0}.stat small{display:block;color:var(--muted);font-size:12px}.stat b{font-size:21px;color:var(--green);display:block;overflow-wrap:anywhere}
-.stat.exp{background:#fff0ee}.stat.exp b{color:var(--red)}.stat.neutral{background:#edf2f7}.stat.neutral b{color:#31516b}
-label{display:block;font-size:13px;color:#425247;margin:9px 0 4px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #cbd9ce;border-radius:9px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
-textarea{min-height:68px;resize:vertical}button{font:inherit;cursor:pointer}
-.primary,.secondary,.danger{border-radius:9px;padding:10px 13px;font-weight:600;font-size:14px}
-.primary{background:var(--green);color:#fff;border:0}.secondary{background:#edf4ee;color:var(--green);border:1px solid var(--line)}.danger{background:#fff0ee;color:var(--red);border:1px solid #f0c8c2}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.empty{color:var(--muted);text-align:center;padding:16px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:10px 0}.item:last-child{border:0}
-.item .desc{min-width:0;overflow-wrap:anywhere}.item strong{font-size:14px}.amount-in{color:var(--green)}.amount-out{color:var(--red)}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.badge{font-size:11px;border-radius:20px;padding:3px 7px;background:#edf2f7;color:#40586b}
-footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:8px;text-align:center;font-size:11px;color:var(--muted);z-index:6}
+:root{--g:#08cf79;--dark:#087b43;--blue:#064cc5;--red:#ed354b;--line:#dcebe2}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#183126;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{max-width:900px;margin:auto;padding:15px;display:flex;align-items:center;gap:12px}
+.logo{width:105px;height:105px;object-fit:contain}
+.headtitle{flex:1;text-align:center;background:var(--g);color:#ed2444;border-radius:13px;padding:12px 4px;font-size:clamp(23px,6vw,40px);font-weight:800}
+main{max-width:900px;margin:auto;padding:8px 14px 90px}
+.status{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:11px;background:#eaf8ef;color:var(--dark);border-radius:20px;padding:5px 9px}
+.pill.off{background:#fff1dc;color:#8a5a00}
+nav{display:flex;gap:6px;overflow:auto;padding:10px 0;position:sticky;top:0;background:#fff;z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#f4faf6;color:var(--dark);border-radius:22px;padding:9px 12px;font-size:13px}
+nav button.active{background:var(--dark);color:#fff}
+.page{display:block}.hidden{display:none!important}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
+h2{font-size:17px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{border:2px solid var(--g);padding:10px 7px;text-align:center;color:var(--red);font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.stat b{display:block;font-size:21px;color:var(--dark);margin-top:5px}
+.stat.exp b{color:var(--red)}
+.banner{background:var(--blue);color:white;border-radius:16px;padding:12px;text-align:center;font-weight:700;margin:12px 0}
+.banner.green{background:#168449}
+.daily{border:2px solid var(--blue);color:var(--red);padding:9px;text-align:center;font-weight:700}
+.daily b{display:block;color:var(--dark);font-size:20px}
+label{display:block;font-size:13px;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd9ce;border-radius:9px;background:#fff;font:inherit;font-size:15px}
+textarea{min-height:65px}
+button{font:inherit;cursor:pointer}
+.primary,.secondary,.danger{border-radius:9px;padding:10px 13px;font-weight:700;font-size:14px}
+.primary{background:var(--blue);color:white;border:0}
+.secondary{background:#eaf8ef;color:var(--dark);border:1px solid var(--line)}
+.danger{background:#fff0ee;color:var(--red);border:1px solid #f0c8c2}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.muted{color:#64766b;font-size:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:10px 0}
+.item .desc{min-width:0;overflow-wrap:anywhere}
+.item strong{font-size:14px}
+.amount-in{color:var(--dark)}.amount-out{color:var(--red)}
+.empty{color:#64766b;text-align:center;padding:16px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:8px;text-align:center;font-size:11px;color:#64766b}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><h1>🐄 মাহিম এগ্রো রংপুর</h1><p>খামারের ডিজিটাল হিসাব খাতা</p></header>
+<header>
+<img class="logo" src="InShot_20261108_150958226.jpg" alt="মাহিম এগ্রো রংপুর লোগো">
+<div class="headtitle">Home Screen</div>
+</header>
 <main>
-<div class="status"><span id="net" class="pill">সংযোগ যাচাই হচ্ছে</span><span id="syncState" class="pill">ক্লাউড সিঙ্ক সেটআপ বাকি</span><span id="localCount" class="pill">স্থানীয় সেভ: ০</span></div>
+<div class="status">
+<span id="net" class="pill">সংযোগ যাচাই হচ্ছে</span>
+<span id="syncState" class="pill">ক্লাউড সিঙ্ক সেটআপ বাকি</span>
+<span id="localCount" class="pill">স্থানীয় সেভ: ০</span>
+</div>
 <nav id="tabs">
-<button data-tab="home" class="active">আজকের হিসাব</button><button data-tab="cows">গরুর তালিকা</button><button data-tab="entry">হিসাব যোগ</button><button data-tab="reports">রিপোর্ট</button><button data-tab="settings">ব্যাকআপ</button>
+<button data-tab="home" class="active">হোম</button>
+<button data-tab="cows">গরুর তালিকা</button>
+<button data-tab="entry">হিসাব যোগ</button>
+<button data-tab="reports">রিপোর্ট</button>
+<button data-tab="settings">সেটিংস / ব্যাকআপ</button>
 </nav>
+
 <section id="home" class="page">
-<div class="card"><div class="row"><div><h2 style="margin:0">আজকের আয়-ব্যয়</h2><div class="muted">অ্যাপ খুললেই নির্বাচিত দিনের হিসাব</div></div><div style="max-width:155px"><input id="dailyDate" type="date" aria-label="হিসাবের তারিখ"></div></div>
-<div class="grid" style="margin-top:11px"><div class="stat"><small>আজকের আয়</small><b id="todayIncome">৳০</b></div><div class="stat exp"><small>আজকের ব্যয়</small><b id="todayExpense">৳০</b></div><div class="stat"><small>আজকের নিট</small><b id="todayNet">৳০</b></div><div class="stat neutral"><small>আজকের দুধ</small><b id="todayMilk">০ লিটার</b></div></div>
-<div class="row" style="margin-top:12px"><button class="primary" onclick="show('entry')">+ আজকের হিসাব লিখুন</button><button class="secondary" onclick="show('reports')">মাসিক রিপোর্ট</button></div></div>
+<div class="grid">
+<div class="stat">মোট গরুর সংখ্যা<b id="totalCows">০</b></div>
+<div class="stat">মোট গরুর ক্রয়মূল্য<b id="totalPurchase">৳০</b></div>
+<div class="stat">সর্বমোট আয়<b id="allIncome">৳০</b></div>
+<div class="stat exp">সর্বমোট ব্যয়<b id="allExpense">৳০</b></div>
+</div>
+
+<div class="banner">
+নতুন গরু যোগ করুন
+<br><span style="font-size:13px">প্রতিটি নতুন গরুর জন্য আলাদা সিরিয়াল নম্বর তৈরি হবে</span>
+<br><button class="secondary" onclick="show('cows')" style="margin-top:8px">+ নতুন গরু যোগ করুন</button>
+</div>
+
+<div class="row">
+<div class="banner" style="flex:1">
+প্রতিটি গরুর সিরিয়াল অনুযায়ী
+<br>খাদ্য, ওষুধ, AI প্রজনন ও অন্যান্য খরচ যোগ করুন
+</div>
+<div class="banner green" style="flex:1">
+গরু থেকে আয় যোগ করুন
+<br><span style="font-size:13px">দুধ, বাছুর ও গরু বিক্রি</span>
+<br><button class="secondary" onclick="show('entry')" style="margin-top:8px">+ আয় যোগ করুন</button>
+</div>
+</div>
+
+<div class="grid">
+<div class="daily">প্রতিদিনের সব আয়<b id="todayIncome">৳০</b></div>
+<div class="daily">প্রতিদিনের সব ব্যয়<b id="todayExpense">৳০</b></div>
+</div>
+
+<div class="card">
+<div class="row">
+<div><h2>দৈনিক হিসাব</h2><div class="muted">তারিখ অনুযায়ী হিসাব</div></div>
+<div style="max-width:160px"><input id="dailyDate" type="date"></div>
+</div>
+<div class="grid">
+<div class="stat">আজকের নিট<b id="todayNet">৳০</b></div>
+<div class="stat">আজকের দুধ<b id="todayMilk">০ লিটার</b></div>
+</div>
+</div>
+
 <div class="card"><h2>আজকের লেনদেন</h2><div id="dailyRows"></div></div>
-<div class="card"><h2>খামারের সার্বিক অবস্থা</h2><div class="grid"><div class="stat neutral"><small>মোট সক্রিয় গরু</small><b id="totalCows">০</b></div><div class="stat"><small>এই মাসের আয়</small><b id="monthIncome">৳০</b></div><div class="stat exp"><small>এই মাসের ব্যয়</small><b id="monthExpense">৳০</b></div><div class="stat"><small>এই মাসের নিট</small><b id="monthNet">৳০</b></div></div></div>
+
+<div class="card">
+<h2>এই মাসের সারাংশ</h2>
+<div class="grid">
+<div class="stat">মাসের আয়<b id="monthIncome">৳০</b></div>
+<div class="stat exp">মাসের ব্যয়<b id="monthExpense">৳০</b></div>
+<div class="stat">মাসের নিট<b id="monthNet">৳০</b></div>
+</div>
+<button class="secondary" onclick="show('reports')" style="width:100%;margin-top:10px">বিস্তারিত রিপোর্ট</button>
+</div>
 </section>
+
 <section id="cows" class="page hidden">
-<div class="card"><h2>নতুন গরু যোগ করো</h2><form id="cowForm">
-<label>গরুর নাম / পরিচিতি *</label><input name="name" required placeholder="যেমন: কালা গাই">
-<div class="row"><div><label>জাত</label><input name="breed" placeholder="দেশি / ফ্রিজিয়ান"></div><div><label>লিঙ্গ / ধরন</label><select name="sex"><option>গাভী</option><option>ষাঁড়</option><option>বাছুর</option></select></div></div>
-<div class="row"><div><label>জন্ম / বয়সের তথ্য</label><input name="age" placeholder="যেমন: ২ বছর"></div><div><label>ক্রয়ের তারিখ</label><input name="buyDate" type="date"></div></div>
-<label>ক্রয়মূল্য (টাকা)</label><input name="buyPrice" type="number" min="0" step="0.01" value="0"><label>প্রাথমিক নোট</label><textarea name="note" placeholder="রং, চিহ্ন বা অন্য তথ্য"></textarea><button class="primary" style="margin-top:10px">গরু সংরক্ষণ</button>
-</form></div><div class="card"><h2>গরুর তালিকা</h2><div id="cowList"></div></div><div class="card hidden" id="cowDetail"></div>
+<div class="card">
+<h2>নতুন গরু যোগ করুন</h2>
+<form id="cowForm">
+<label>গরুর নাম / পরিচিতি *</label><input name="name" required>
+<div class="row">
+<div><label>জাত</label><input name="breed"></div>
+<div><label>লিঙ্গ / ধরন</label><select name="sex"><option>গাভী</option><option>ষাঁড়</option><option>বাছুর</option></select></div>
+</div>
+<div class="row">
+<div><label>জন্ম / বয়স</label><input name="age"></div>
+<div><label>ক্রয়ের তারিখ</label><input name="buyDate" type="date"></div>
+</div>
+<label>ক্রয়মূল্য (টাকা)</label><input name="buyPrice" type="number" min="0" step="0.01" value="0">
+<label>প্রাথমিক নোট</label><textarea name="note"></textarea>
+<button class="primary" style="margin-top:10px;width:100%">গরু সংরক্ষণ</button>
+</form>
+</div>
+<div class="card"><h2>সক্রিয় ও পুরোনো গরুর তালিকা</h2><div id="cowList"></div></div>
+<div class="card hidden" id="cowDetail"></div>
 </section>
-<section id="entry" class="page hidden"><div class="card"><h2>দৈনিক হিসাব যোগ করো</h2><form id="entryForm">
-<label>তারিখ *</label><input name="date" id="entryDate" type="date" required><label>কোন গরুর হিসাব?</label><select name="cowId" id="cowSelect"><option value="">খামারের সাধারণ হিসাব</option></select>
-<label>হিসাবের ধরন *</label><select name="type" id="entryType"><option value="food">খাদ্য খরচ</option><option value="medicine">মেডিসিন / চিকিৎসা</option><option value="milk">দুধ উৎপাদন</option><option value="breeding">প্রজনন / বাচ্চা</option><option value="buy">গরু ক্রয়</option><option value="sell">গরু বিক্রয়</option><option value="other_expense">অন্যান্য ব্যয়</option><option value="other_income">অন্যান্য আয়</option></select>
-<div id="amountWrap"><label>টাকার পরিমাণ</label><input name="amount" type="number" min="0" step="0.01" value="0"></div><div id="litreWrap" class="hidden"><label>দুধ (লিটার)</label><input name="litres" type="number" min="0" step="0.1" value="0"></div>
-<label>বিবরণ / খাবার / ওষুধের নাম / চিকিৎসা তথ্য</label><textarea name="description" placeholder="যেমন: খৈল ২ কেজি / কৃমির ওষুধ"></textarea><label>পরিমাণ / ডোজ / অতিরিক্ত তথ্য</label><input name="extra" placeholder="যেমন: ২ কেজি, ১ ডোজ, AI তারিখ"><button class="primary" style="margin-top:12px">হিসাব সংরক্ষণ</button>
-</form></div></section>
-<section id="reports" class="page hidden"><div class="card"><h2>মাসিক আয়-ব্যয় রিপোর্ট</h2><label>মাস নির্বাচন</label><input id="monthPick" type="month"><label>গরু নির্বাচন</label><select id="reportCow"><option value="">সব গরু</option></select>
-<div class="grid" style="margin-top:10px"><div class="stat"><small>মাসের আয়</small><b id="rIncome">৳০</b></div><div class="stat exp"><small>মাসের ব্যয়</small><b id="rExpense">৳০</b></div><div class="stat"><small>নিট ফলাফল</small><b id="rNet">৳০</b></div><div class="stat neutral"><small>দুধ উৎপাদন</small><b id="rMilk">০ লিটার</b></div></div><div id="reportRows" style="margin-top:10px"></div><p class="muted">প্রতি গরুর রিপোর্টে সেই গরুর নামে এন্ট্রি করা আয়-ব্যয় দেখাবে। সাধারণ খামার-খরচ আলাদা থাকবে। দুধ উৎপাদন নিজে আয় নয়; দুধ বিক্রির টাকা “অন্যান্য আয়” হিসেবে লিখবে।</p></div></section>
+
+<section id="entry" class="page hidden">
+<div class="card">
+<h2>আয়-ব্যয় যোগ করুন</h2>
+<form id="entryForm">
+<label>তারিখ *</label><input name="date" id="entryDate" type="date" required>
+<label>কোন গরুর হিসাব?</label><select name="cowId" id="cowSelect"><option value="">খামারের সাধারণ হিসাব</option></select>
+<label>হিসাবের ধরন *</label>
+<select name="type" id="entryType">
+<option value="food">খাদ্য খরচ</option>
+<option value="medicine">ওষুধ / চিকিৎসা</option>
+<option value="milk">দুধ উৎপাদন</option>
+<option value="breeding">AI প্রজনন / বাচ্চা</option>
+<option value="buy">গরু ক্রয়</option>
+<option value="sell">গরু বিক্রয়</option>
+<option value="milk_sale">দুধ বিক্রির আয়</option>
+<option value="calf_sale">বাছুর বিক্রির আয়</option>
+<option value="other_expense">অন্যান্য ব্যয়</option>
+<option value="other_income">অন্যান্য আয়</option>
+</select>
+<div id="amountWrap"><label>টাকার পরিমাণ</label><input name="amount" type="number" min="0" step="0.01" value="0"></div>
+<div id="litreWrap" class="hidden"><label>দুধ (লিটার)</label><input name="litres" type="number" min="0" step="0.1" value="0"></div>
+<label>বিবরণ</label><textarea name="description"></textarea>
+<label>পরিমাণ / ডোজ / অতিরিক্ত তথ্য</label><input name="extra">
+<button class="primary" style="margin-top:12px;width:100%">হিসাব সংরক্ষণ</button>
+</form>
+</div>
+</section>
+
+<section id="reports" class="page hidden">
+<div class="card">
+<h2>মাসিক আয়-ব্যয় রিপোর্ট</h2>
+<label>মাস নির্বাচন</label><input id="monthPick" type="month">
+<label>গরু নির্বাচন</label><select id="reportCow"><option value="">সব গরু</option></select>
+<div class="grid" style="margin-top:10px">
+<div class="stat">মাসের আয়<b id="rIncome">৳০</b></div>
+<div class="stat exp">মাসের ব্যয়<b id="rExpense">৳০</b></div>
+<div class="stat">নিট ফলাফল<b id="rNet">৳০</b></div>
+<div class="stat">দুধ উৎপাদন<b id="rMilk">০ লিটার</b></div>
+</div>
+<div id="reportRows" style="margin-top:10px"></div>
+</div>
+</section>
+
 <section id="settings" class="page hidden">
-<div class="card"><h2>ক্লাউড ব্যাকআপ ও সিঙ্ক</h2><p class="muted">প্রথমে ফোনে ডেটা সেভ হয়। Supabase যুক্ত করে অ্যাকাউন্টে লগইন করলে ইন্টারনেট এলে একই অ্যাকাউন্টের ডিভাইসে সিঙ্ক করা যাবে।</p>
-<label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"><label>Supabase anon / publishable key</label><textarea id="sbKey" placeholder="প্রজেক্টের public anon key"></textarea><label>ইমেইল</label><input id="email" type="email" placeholder="তোমার ইমেইল"><label>পাসওয়ার্ড</label><input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
-<div class="row"><button class="primary" onclick="saveConfig()">সেটিংস সেভ</button><button class="secondary" onclick="signup()">অ্যাকাউন্ট তৈরি</button></div><div class="row" style="margin-top:8px"><button class="secondary" onclick="login()">লগইন</button><button class="secondary" onclick="syncNow()">এখনই সিঙ্ক</button><button class="danger" onclick="logout()">লগআউট</button></div><p id="authMsg" class="muted">ক্লাউড ব্যাকআপ এখনো সেটআপ করা হয়নি।</p></div>
-<div class="card"><h2>ফোনে ব্যাকআপ</h2><p class="muted">JSON ফাইল হিসেবে নিজের কাছে ব্যাকআপ রাখতে পারবে। নতুন ফোনে একই ফাইল ইমপোর্ট করেও তথ্য ফেরত আনা যাবে। নিয়মিত ব্যাকআপ রাখো।</p><div class="row"><button class="secondary" onclick="exportData()">JSON ব্যাকআপ ডাউনলোড</button><button class="secondary" onclick="document.getElementById('importFile').click()">ব্যাকআপ ইমপোর্ট</button></div><input id="importFile" type="file" accept="application/json" class="hidden"></div>
-<div class="card"><h2>গুরুত্বপূর্ণ</h2><p class="muted">অফলাইন ডেটা এই ফোনের ব্রাউজারে থাকে। ব্রাউজারের ডেটা মুছে ফেললে সিঙ্ক না হওয়া তথ্য হারাতে পারে। ক্লাউড সিঙ্কের জন্য ইন্টারনেট, Supabase প্রজেক্ট এবং README-র SQL সেটআপ প্রয়োজন।</p></div>
-</section></main><footer>মাহিম এগ্রো রংপুর · অফলাইনে কাজ করে · অনলাইন সিঙ্ক ঐচ্ছিক</footer>
+<div class="card">
+<h2>ক্লাউড ব্যাকআপ ও সিঙ্ক</h2>
+<label>Supabase Project URL</label><input id="sbUrl">
+<label>Supabase anon / publishable key</label><textarea id="sbKey"></textarea>
+<label>ইমেইল</label><input id="email" type="email">
+<label>পাসওয়ার্ড</label><input id="password" type="password">
+<div class="row">
+<button class="primary" onclick="saveConfig()">সেটিংস সেভ</button>
+<button class="secondary" onclick="signup()">অ্যাকাউন্ট তৈরি</button>
+</div>
+<div class="row" style="margin-top:8px">
+<button class="secondary" onclick="login()">লগইন</button>
+<button class="secondary" onclick="syncNow()">এখনই সিঙ্ক</button>
+<button class="danger" onclick="logout()">লগআউট</button>
+</div>
+<p id="authMsg" class="muted"></p>
+</div>
+<div class="card">
+<h2>ফোনে ব্যাকআপ</h2>
+<div class="row">
+<button class="secondary" onclick="exportData()">JSON ব্যাকআপ ডাউনলোড</button>
+<button class="secondary" onclick="document.getElementById('importFile').click()">ব্যাকআপ ইমপোর্ট</button>
+</div>
+<input id="importFile" type="file" accept="application/json" class="hidden">
+</div>
+</section>
+</main>
+<footer>মাহিম এগ্রো রংপুর · অফলাইন খামার হিসাব</footer>
 <script src="app.js"></script>
 <script src="patch.js"></script>
-</body></html>
+</body>
+  </html>
