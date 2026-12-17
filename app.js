@@ -1,4 +1,4 @@
-/* MAHIM AGRO RANGPUR - NEW FARM ACCOUNTING APP */
+/* MAHIM AGRO RANGPUR - UPDATED FARM ACCOUNTING APP */
 'use strict';
 
 const DB_NAME = 'mahim_agro_rangpur_v2';
@@ -10,6 +10,9 @@ let records = [];
 let cfg = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
 let accessToken = localStorage.getItem('mar_access_v2') || '';
 let userId = localStorage.getItem('mar_uid_v2') || '';
+
+let currentTab = 'home';
+let navigationReady = false;
 
 const $ = id => document.getElementById(id);
 
@@ -35,6 +38,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '"': '&quot;',
   "'": '&#39;'
 }[c]));
+
+/* DATE DISPLAY: DD/MM/YY */
 
 function dateBD(value) {
   if (!value) return 'তারিখ নেই';
@@ -141,8 +146,7 @@ function typeName(type) {
   })[type] || type;
 }
 
-/* SOLD COWS: OLD EXPENSES ARE ARCHIVED.
-   SALE INCOME REMAINS IN FARM TOTALS. */
+/* FARM TOTALS */
 
 function farmEntries() {
   const cowMap = new Map(allCows().map(c => [c.id, c]));
@@ -165,15 +169,53 @@ function sum(list, kind) {
     .reduce((a, x) => a + (Number(x.amount) || 0), 0);
 }
 
-/* NAVIGATION */
+/* NAVIGATION AND PHONE BACK BUTTON */
 
-function show(tab) {
-  document.querySelectorAll('.page').forEach(p =>
-    p.classList.add('hidden')
+function setupAppNavigation() {
+  if (navigationReady) return;
+
+  history.replaceState(
+    { marApp: true, tab: 'home' },
+    '',
+    location.pathname + location.search + '#home'
   );
 
-  const page = $(tab);
-  if (page) page.classList.remove('hidden');
+  history.pushState(
+    { marApp: true, tab: 'home' },
+    '',
+    location.pathname + location.search + '#home'
+  );
+
+  navigationReady = true;
+}
+
+function show(tab, options = {}) {
+  if (!$(tab)) return;
+
+  if (navigationReady && !options.fromPop) {
+    const state = history.state;
+
+    if (
+      !state ||
+      state.marApp !== true ||
+      state.tab !== tab ||
+      state.detail
+    ) {
+      history.pushState(
+        { marApp: true, tab },
+        '',
+        location.pathname + location.search + '#' + tab
+      );
+    }
+  }
+
+  currentTab = tab;
+
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.add('hidden');
+  });
+
+  $(tab).classList.remove('hidden');
 
   document.querySelectorAll('nav button').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tab);
@@ -181,6 +223,22 @@ function show(tab) {
 
   render();
 }
+
+window.addEventListener('popstate', event => {
+  const state = event.state;
+
+  if (state && state.marApp === true) {
+    if (state.detail) {
+      $('cowDetail').classList.add('hidden');
+      currentTab = 'cows';
+      return;
+    }
+
+    show(state.tab || 'home', { fromPop: true });
+  } else {
+    show('home', { fromPop: true });
+  }
+});
 
 document.querySelectorAll('nav button').forEach(b => {
   b.addEventListener('click', () => show(b.dataset.tab));
@@ -529,6 +587,15 @@ function detail(id) {
     .reduce((a, x) => a + (Number(x.litres) || 0), 0);
 
   const box = $('cowDetail');
+
+  if (navigationReady) {
+    history.pushState(
+      { marApp: true, tab: 'cows', detail: true },
+      '',
+      location.pathname + location.search + '#cow-' + encodeURIComponent(id)
+    );
+  }
+
   box.classList.remove('hidden');
 
   box.innerHTML = `
@@ -573,8 +640,12 @@ function detail(id) {
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function hideDetail() {
+function hideDetail(fromBack = false) {
   $('cowDetail').classList.add('hidden');
+
+  if (!fromBack && navigationReady && history.state?.detail) {
+    history.back();
+  }
 }
 
 function prefillCow(id) {
@@ -914,6 +985,8 @@ async function refresh() {
 
 async function init() {
   await openDB();
+
+  setupAppNavigation();
 
   records = await getAll();
 
