@@ -1,4 +1,4 @@
-/* MAHIM AGRO RANGPUR - UPDATED FARM ACCOUNTING APP */
+/* MAHIM AGRO RANGPUR - FARM ACCOUNTING APP */
 'use strict';
 
 const DB_NAME = 'mahim_agro_rangpur_v2';
@@ -39,15 +39,78 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   "'": '&#39;'
 }[c]));
 
-/* DATE DISPLAY: DD/MM/YY */
+/* DATE HELPERS: DD/MM/YY DISPLAY, ISO DATABASE */
 
+/* DD/MM/YY অথবা পুরোনো YYYY-MM-DD তারিখকে ISO-তে রূপান্তর */
+function dateToISO(value) {
+  if (!value) return '';
+
+  const s = String(value).trim();
+
+  // পুরোনো ISO তারিখ
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const [y, m, d] = s.split('-').map(Number);
+    const check = new Date(Date.UTC(y, m - 1, d));
+
+    if (
+      check.getUTCFullYear() === y &&
+      check.getUTCMonth() === m - 1 &&
+      check.getUTCDate() === d
+    ) {
+      return s;
+    }
+
+    return '';
+  }
+
+  // DD/MM/YY অথবা DD/MM/YYYY
+  const match = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/);
+
+  if (!match) return '';
+
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  let year = Number(match[3]);
+
+  if (match[3].length === 2) {
+    year += 2000;
+  }
+
+  const check = new Date(Date.UTC(year, month - 1, day));
+
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) {
+    return '';
+  }
+
+  return String(year).padStart(4, '0') + '-' +
+    String(month).padStart(2, '0') + '-' +
+    String(day).padStart(2, '0');
+}
+
+/* ISO তারিখকে DD/MM/YY করে দেখানো */
 function dateBD(value) {
   if (!value) return 'তারিখ নেই';
 
-  const p = String(value).slice(0, 10).split('-');
-  if (p.length !== 3) return value;
+  const iso = dateToISO(value);
 
-  return p[2] + '/' + p[1] + '/' + p[0].slice(-2);
+  if (!iso) return String(value);
+
+  const [year, month, day] = iso.split('-');
+
+  return day + '/' + month + '/' + year.slice(-2);
+}
+
+/* তারিখের ইনপুট যাচাই */
+function readDateInput(element, fallback = '') {
+  const raw = element?.value?.trim() || '';
+
+  if (!raw) return fallback;
+
+  return dateToISO(raw);
 }
 
 /* DATABASE */
@@ -266,11 +329,12 @@ function render() {
   const sold = soldCows();
   const farm = farmEntries();
 
-  const day = $('dailyDate').value || today();
+  const selectedDate = readDateInput($('dailyDate'), today());
+  const day = selectedDate || today();
   const month = day.slice(0, 7);
 
-  const todays = farm.filter(x => x.date === day);
-  const monthRows = farm.filter(x => x.date?.startsWith(month));
+  const todays = farm.filter(x => dateToISO(x.date) === day);
+  const monthRows = farm.filter(x => dateToISO(x.date)?.startsWith(month));
 
   const totalPurchase = active.reduce(
     (a, c) => a + (Number(c.buyPrice) || 0), 0
@@ -432,6 +496,14 @@ $('cowForm').addEventListener('submit', async ev => {
   const f = new FormData(ev.target);
   const now = new Date().toISOString();
 
+  const rawBuyDate = f.get('buyDate');
+  const buyDate = rawBuyDate ? dateToISO(rawBuyDate) : today();
+
+  if (!buyDate) {
+    alert('গরু কেনার তারিখ সঠিকভাবে লিখুন। উদাহরণ: 17/12/26');
+    return;
+  }
+
   const cow = {
     id: uid(),
     kind: 'cow',
@@ -440,7 +512,7 @@ $('cowForm').addEventListener('submit', async ev => {
     breed: f.get('breed'),
     sex: f.get('sex'),
     age: f.get('age'),
-    buyDate: f.get('buyDate') || today(),
+    buyDate,
     buyPrice: Number(f.get('buyPrice') || 0),
     note: f.get('note'),
     createdAt: now,
@@ -480,6 +552,13 @@ $('entryForm').addEventListener('submit', async ev => {
   const litres = Number(f.get('litres') || 0);
   const cowId = f.get('cowId') || '';
 
+  const entryDate = dateToISO(f.get('date'));
+
+  if (!entryDate) {
+    alert('হিসাবের তারিখ সঠিকভাবে লিখুন। উদাহরণ: 17/12/26');
+    return;
+  }
+
   if (type === 'milk' && litres <= 0) {
     alert('দুধের লিটার লিখুন।');
     return;
@@ -517,7 +596,7 @@ $('entryForm').addEventListener('submit', async ev => {
   const entry = {
     id: uid(),
     kind: 'entry',
-    date: f.get('date'),
+    date: entryDate,
     cowId,
     type,
     amount,
@@ -541,14 +620,15 @@ $('entryForm').addEventListener('submit', async ev => {
   }
 
   ev.target.reset();
-  $('entryDate').value = today();
+
+  $('entryDate').value = dateBD(today());
   $('amountWrap').classList.remove('hidden');
   $('litreWrap').classList.add('hidden');
 
   await refresh();
   show('home');
 
-  $('dailyDate').value = entry.date;
+  $('dailyDate').value = dateBD(entry.date);
   render();
 
   alert(type === 'sell'
@@ -567,7 +647,19 @@ $('entryType').addEventListener('change', () => {
 
 /* DAILY DATE */
 
-$('dailyDate').addEventListener('change', render);
+$('dailyDate').addEventListener('change', () => {
+  const iso = readDateInput($('dailyDate'));
+
+  if (!iso) {
+    alert('তারিখ সঠিক নয়। DD/MM/YY ফরম্যাটে লিখুন।');
+    $('dailyDate').value = dateBD(today());
+    render();
+    return;
+  }
+
+  $('dailyDate').value = dateBD(iso);
+  render();
+});
 
 /* COW DETAIL */
 
@@ -604,6 +696,11 @@ function detail(id) {
     <div class="muted">
       ${esc(cow.breed || '')} · ${esc(cow.sex || '')} ·
       বয়স: ${esc(cow.age || 'উল্লেখ নেই')}
+    </div>
+
+    <div class="muted">
+      ক্রয়ের তারিখ: ${dateBD(cow.buyDate)} ·
+      ক্রয়মূল্য: ${money(cow.buyPrice)}
     </div>
 
     ${cow.sold ? `
@@ -674,7 +771,7 @@ function prefillExpense() {
   $('entryType').value = 'food';
   $('entryType').dispatchEvent(new Event('change'));
 
-  $('entryDate').value = today();
+  $('entryDate').value = dateBD(today());
 
   if (active.length === 1) {
     $('cowSelect').value = active[0].id;
@@ -725,9 +822,9 @@ function renderReport() {
 
   const rows = cowId
     ? entries().filter(x =>
-        x.date?.startsWith(month) && x.cowId === cowId
+        dateToISO(x.date)?.startsWith(month) && x.cowId === cowId
       )
-    : farmEntries().filter(x => x.date?.startsWith(month));
+    : farmEntries().filter(x => dateToISO(x.date)?.startsWith(month));
 
   const inc = sum(rows, 'income');
   const exp = sum(rows, 'expense');
@@ -742,8 +839,8 @@ function renderReport() {
   $('rMilk').textContent = milk.toLocaleString('en-IN') + ' লিটার';
 
   $('reportRows').innerHTML = rows.length
-    ? rows.sort((a, b) =>
-        (b.date || '').localeCompare(a.date || '')
+    ? rows.slice().sort((a, b) =>
+        (dateToISO(b.date) || '').localeCompare(dateToISO(a.date) || '')
       ).map(rowHTML).join('')
     : '<div class="empty">এই মাসে কোনো হিসাব নেই।</div>';
 }
@@ -990,8 +1087,8 @@ async function init() {
 
   records = await getAll();
 
-  $('dailyDate').value = today();
-  $('entryDate').value = today();
+  $('dailyDate').value = dateBD(today());
+  $('entryDate').value = dateBD(today());
   $('monthPick').value = today().slice(0, 7);
 
   $('sbUrl').value = cfg.url || '';
