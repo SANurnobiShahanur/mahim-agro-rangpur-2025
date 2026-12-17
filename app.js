@@ -514,7 +514,7 @@ $('dailyDate').addEventListener('change', render);
 /* COW DETAIL */
 
 function detail(id) {
-  const cow = allCows().find(c => c.id === id);
+  const cow = allCows().find(x => x.id === id);
   if (!cow) return;
 
   const rows = entries()
@@ -585,6 +585,43 @@ function prefillCow(id) {
 
   show('entry');
   $('cowSelect').value = id;
+}
+
+/* QUICK ADD COW EXPENSE */
+
+function prefillExpense() {
+  const active = cows();
+
+  if (!active.length) {
+    alert('আগে গরুর তালিকায় অন্তত একটি গরু যোগ করুন।');
+    show('cows');
+    return;
+  }
+
+  show('entry');
+
+  $('entryType').value = 'food';
+  $('entryType').dispatchEvent(new Event('change'));
+
+  $('entryDate').value = today();
+
+  if (active.length === 1) {
+    $('cowSelect').value = active[0].id;
+  } else {
+    $('cowSelect').value = '';
+    alert('যে গরুর খরচ যোগ করবেন, সেটির সিরিয়াল নম্বর নির্বাচন করুন।');
+  }
+
+  $('entryForm').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+
+  if (active.length > 1) {
+    $('cowSelect').focus();
+  } else {
+    $('entryForm').querySelector('[name="amount"]')?.focus();
+  }
 }
 
 /* DELETE ENTRY */
